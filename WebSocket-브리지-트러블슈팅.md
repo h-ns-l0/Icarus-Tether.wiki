@@ -2,6 +2,8 @@
 운영자 대시보드와 보안 프록시를 연결하는 WebSocket 브리지에서
 **장애 전파와 제어 명령의 무단 실행 위험**을 줄이기 위해 적용한 설계를 정리했습니다.
 
+`Node 20+` · `TypeScript` · `ws` · `node:crypto`
+
 ---
 
 ## 1. WebSocket 브리지 장애 격리
@@ -94,7 +96,8 @@ if (
 값 비교 과정에서 발생할 수 있는 타이밍 차이를 줄였습니다.
 
 **Source**
-- [제어 토큰 생성 및 검증](https://github.com/h-ns-l0/Icarus-Tether/blob/main/proxy/src/dashboard-bridge.ts#L39-L58)
+- [제어 토큰 생성 및 파일 전달](https://github.com/h-ns-l0/Icarus-Tether/blob/main/proxy/src/dashboard-bridge.ts#L450-L463)
+- [제어 토큰 검증 및 보관 경로](https://github.com/h-ns-l0/Icarus-Tether/blob/main/proxy/src/dashboard-bridge.ts#L39-L58)
 - [제어 명령 접근 제한](https://github.com/h-ns-l0/Icarus-Tether/blob/main/proxy/src/dashboard-bridge.ts#L370-L392)
 - [루프백 바인딩 및 Origin 검사](https://github.com/h-ns-l0/Icarus-Tether/blob/main/proxy/src/dashboard-bridge.ts#L464-L476)
 
@@ -117,4 +120,4 @@ if (
 
 ---
 
-[[Home]] · [[운영자 대시보드]] · [[감사 로그 무결성 검증]]
+[[Home]] · [[감사 로그 무결성 검증]] · [[인젝션 탐지와 PII 마스킹]] · [[운영자 대시보드]]
